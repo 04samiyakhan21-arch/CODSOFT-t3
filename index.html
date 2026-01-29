@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lavender Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{margin:0;background:#f3e8ff;}
+
+/* HEADER */
+header{
+  background:#e6d9ff;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{color:#5a3d8a;}
+header input{
+  padding:8px 15px;
+  width:260px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+}
+.cart-icon{position:relative;cursor:pointer;}
+#cartCount{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:#ff4d6d;
+  color:white;
+  padding:3px 7px;
+  border-radius:50%;
+  font-size:12px;
+}
+
+/* SLIDER */
+.slider {
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+  width: 100%;
+  max-width: 1200px;    /* slider width */
+  height: 300px;        /* fixed slider height */
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 15px;  /* optional: rounded slider */
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;       /* fill slider height */
+  object-fit: cover;  /* crops image nicely without distortion */
+  transition: 0.5s;
+}
+
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:30px;
+}
+.product{
+  background:white;
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+.img-box{
+  overflow:hidden;
+  border-radius:12px;
+}
+.img-box img{
+  width:100%;
+  transition:0.4s;
+}
+.img-box:hover img{transform:scale(1.1);}
+.rating{color:#f4b400;}
+
+button{
+  margin:5px;
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:#b197fc;
+  color:white;
+  cursor:pointer;
+}
+.wish{background:#ff85a2}
+
+/* PANELS */
+.panel{
+  position:fixed;
+  right:-100%;
+  top:0;
+  width:300px;
+  height:100%;
+  background:#f8f3ff;
+  padding:20px;
+  transition:0.4s;
+  z-index:5;
+  overflow:auto;
+}
+.panel.show{right:0;}
+.overlay-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  display:none;
+  z-index:4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Lavender Shop</h2>
+  <input type="text" placeholder="Search products..." onkeyup="searchProduct(this.value)">
+  <div class="cart-icon" onclick="openCart()">🛒<span id="cartCount">0</span></div>
+</header>
+
+<!-- SLIDER -->
+<div class="slider" id="slider">
+  <img src="Screenshot 2026-01-29 173238.png" id="sliderImg">
+</div>
+
+<section class="products" id="productList">
+
+<!-- 1 -->
+<div class="product" data-name="smartphone">
+<div class="img-box"><img src="download.jpeg"></div>
+<h3>Smartphone</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹15000</p>
+<button onclick="addToCart('Smartphone',15000)">Add to Cart</button>
+<button onclick="buyNow('Smartphone',15000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Smartphone')">❤️ Wishlist</button>
+</div>
+
+<!-- 2 -->
+<div class="product" data-name="headphones">
+<div class="img-box"><img src="Headphones.jpeg"></div>
+<h3>Headphones</h3><div class="rating">⭐⭐⭐⭐⭐</div><p>₹2000</p>
+<button onclick="addToCart('Headphones',2000)">Add to Cart</button>
+<button onclick="buyNow('Headphones',2000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Headphones')">❤️ Wishlist</button>
+</div>
+
+<!-- 3 -->
+<div class="product" data-name="dress">
+<div class="img-box"><img src="Women Dress.jpeg"></div>
+<h3>Women Dress</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹1200</p>
+<button onclick="addToCart('Dress',1200)">Add to Cart</button>
+<button onclick="buyNow('Dress',1200)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Dress')">❤️ Wishlist</button>
+</div>
+
+<!-- 4 -->
+<div class="product" data-name="shoes">
+<div class="img-box"><img src="download (1).jpeg"></div>
+<h3>Running Shoes</h3><div class="rating">⭐⭐⭐⭐⭐</div><p>₹3500</p>
+<button onclick="addToCart('Shoes',3500)">Add to Cart</button>
+<button onclick="buyNow('Shoes',3500)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Shoes')">❤️ Wishlist</button>
+</div>
+
+<!-- 5 -->
+<div class="product" data-name="watch">
+<div class="img-box"><img src="Smart Watch.jpeg"></div>
+<h3>Smart Watch</h3><div class="rating">⭐⭐⭐⭐⭐</div><p>₹5000</p>
+<button onclick="addToCart('Watch',5000)">Add to Cart</button>
+<button onclick="buyNow('Watch',5000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Watch')">❤️ Wishlist</button>
+</div>
+
+<!-- 6 -->
+<div class="product" data-name="handbag">
+<div class="img-box"><img src="Handbag.jpeg"></div>
+<h3>Handbag</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹2800</p>
+<button onclick="addToCart('Handbag',2800)">Add to Cart</button>
+<button onclick="buyNow('Handbag',2800)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Handbag')">❤️ Wishlist</button>
+</div>
+
+<!-- 7 -->
+<div class="product" data-name="laptop">
+<div class="img-box"><img src="Laptop.jpeg"></div>
+<h3>Laptop</h3><div class="rating">⭐⭐⭐⭐⭐</div><p>₹55000</p>
+<button onclick="addToCart('Laptop',55000)">Add to Cart</button>
+<button onclick="buyNow('Laptop',55000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Laptop')">❤️ Wishlist</button>
+</div>
+
+<!-- 8 -->
+<div class="product" data-name="camera">
+<div class="img-box"><img src="DSLR Camera.jpeg"></div>
+<h3>DSLR Camera</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹42000</p>
+<button onclick="addToCart('Camera',42000)">Add to Cart</button>
+<button onclick="buyNow('Camera',42000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Camera')">❤️ Wishlist</button>
+</div>
+
+<!-- 9 -->
+<div class="product" data-name="earbuds">
+<div class="img-box"><img src="Wireless Earbuds.jpeg"></div>
+<h3>Wireless Earbuds</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹2500</p>
+<button onclick="addToCart('Earbuds',2500)">Add to Cart</button>
+<button onclick="buyNow('Earbuds',2500)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Earbuds')">❤️ Wishlist</button>
+</div>
+
+<!-- 10 -->
+<div class="product" data-name="jacket">
+<div class="img-box"><img src="Winter Jacket.jpeg"></div>
+<h3>Winter Jacket</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹3200</p>
+<button onclick="addToCart('Jacket',3200)">Add to Cart</button>
+<button onclick="buyNow('Jacket',3200)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Jacket')">❤️ Wishlist</button>
+</div>
+
+<!-- 11 -->
+<div class="product" data-name="perfume">
+<div class="img-box"><img src="Perfume.jpeg"></div>
+<h3>Perfume</h3><div class="rating">⭐⭐⭐⭐⭐</div><p>₹1800</p>
+<button onclick="addToCart('Perfume',1800)">Add to Cart</button>
+<button onclick="buyNow('Perfume',1800)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Perfume')">❤️ Wishlist</button>
+</div>
+
+<!-- 12 -->
+<div class="product" data-name="sunglasses">
+<div class="img-box"><img src="Sunglasses.jpeg"></div>
+<h3>Sunglasses</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹1600</p>
+<button onclick="addToCart('Sunglasses',1600)">Add to Cart</button>
+<button onclick="buyNow('Sunglasses',1600)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Sunglasses')">❤️ Wishlist</button>
+</div>
+
+<!-- 13 -->
+<div class="product" data-name="backpack">
+<div class="img-box"><img src="Backpack.jpeg"></div>
+<h3>Backpack</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹2200</p>
+<button onclick="addToCart('Backpack',2200)">Add to Cart</button>
+<button onclick="buyNow('Backpack',2200)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Backpack')">❤️ Wishlist</button>
+</div>
+
+<!-- 14 -->
+<div class="product" data-name="coffee maker">
+<div class="img-box"><img src="Coffee Maker.jpeg"></div>
+<h3>Coffee Maker</h3><div class="rating">⭐⭐⭐⭐☆</div><p>₹3500</p>
+<button onclick="addToCart('Coffee Maker',3500)">Add to Cart</button>
+<button onclick="buyNow('Coffee Maker',3500)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Coffee Maker')">❤️ Wishlist</button>
+</div>
+
+<!-- 15 -->
+<div class="product" data-name="gaming mouse">
+<div class="img-box"><img src="Gaming Mouse.jpeg"></div>
+<h3>Gaming Mouse</h3><div class="rating">⭐⭐⭐⭐⭐</div><p>₹1800</p>
+<button onclick="addToCart('Gaming Mouse',1800)">Add to Cart</button>
+<button onclick="buyNow('Gaming Mouse',1800)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Gaming Mouse')">❤️ Wishlist</button>
+</div>
+
+</section>
+
+<!-- PANELS -->
+<div class="panel" id="cartPanel">
+<h3>Cart</h3>
+<div id="cartItems"></div>
+<button onclick="openCheckout()">Checkout</button>
+<button onclick="closeAllPanels()">⬅ Back</button>
+</div>
+
+<div class="panel" id="wishlistPanel">
+<h3>Wishlist</h3>
+<div id="wishlistItems"></div>
+<button onclick="closeAllPanels()">⬅ Back</button>
+</div>
+
+<div class="panel" id="checkoutPanel">
+<h3>Checkout</h3>
+<select onchange="payment(this.value)">
+<option>Select Payment</option>
+<option>UPI</option>
+<option>Card</option>
+</select>
+<div id="upi" style="display:none"><input placeholder="UPI ID"></div>
+<div id="card" style="display:none">
+<input placeholder="Card Number"><input placeholder="Expiry"><input placeholder="CVV">
+</div>
+<button onclick="alert('Order Placed Successfully!')">Place Order</button>
+<button onclick="closeAllPanels()">⬅ Back</button>
+</div>
+
+<div class="overlay-bg" id="overlayBg" onclick="closeAllPanels()"></div>
+
+<script>
+let cart=[],wishlist=[];
+const cartPanel=document.getElementById("cartPanel");
+const wishlistPanel=document.getElementById("wishlistPanel");
+const checkoutPanel=document.getElementById("checkoutPanel");
+const overlayBg=document.getElementById("overlayBg");
+const sliderImg=document.getElementById("sliderImg");
+
+const sliderImages=[
+  "sw1.jpeg",
+  "s1.jpeg",
+  "l1.jpeg",
+  "hb1.jpeg",
+  "h1.jpeg",
+  "eb1.jpeg"
+];
+let sliderIndex=0;
+setInterval(()=>{sliderIndex=(sliderIndex+1)%sliderImages.length;
+    sliderImg.src=sliderImages[sliderIndex];},3000);
+
+function addToCart(name,price){
+ let i=cart.find(p=>p.name===name);
+ i?i.qty++:cart.push({name,price,qty:1});
+ updateCart();
+}
+function buyNow(name,price){
+ cart=[{name,price,qty:1}];
+ updateCart(); openCheckout();
+}
+function updateCart(){
+ cartItems.innerHTML=cart.map(i=>`${i.name} x ${i.qty}`).join("<br>");
+ cartCount.innerText=cart.reduce((a,b)=>a+b.qty,0);
+}
+function openCart(){closeAllPanels();cartPanel.classList.add("show");overlayBg.style.display="block";}
+function openCheckout(){closeAllPanels();checkoutPanel.classList.add("show");overlayBg.style.display="block";}
+function addToWishlist(name){
+ if(!wishlist.includes(name)){wishlist.push(name);wishlistItems.innerHTML=wishlist.join("<br>")}
+ closeAllPanels();wishlistPanel.classList.add("show");overlayBg.style.display="block";
+}
+function payment(t){upi.style.display=t==="UPI"?"block":"none";card.style.display=t==="Card"?"block":"none";}
+function closeAllPanels(){
+ cartPanel.classList.remove("show");
+ wishlistPanel.classList.remove("show");
+ checkoutPanel.classList.remove("show");
+ overlayBg.style.display="none";
+}
+function searchProduct(v){
+ v=v.toLowerCase();
+ document.querySelectorAll(".product").forEach(p=>{
+   p.style.display=p.dataset.name.includes(v)?"block":"none";
+ });
+}
+</script>
+
+</body>
+</html>
